@@ -7,8 +7,8 @@
     <meta name="description" content="Voice booth recorder with horror and sci-fi effects. Exports MP3 320, FLAC and WAV." />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <title>VOIDBOOTH</title>
-    <script type="module" crossorigin src="./assets/index-CMNd87xL.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DDHO8QvY.css">
+    <script type="module" crossorigin src="./assets/index-C0bheemk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dt75f9UU.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div class="app">
@@ -103,6 +103,18 @@
 
         <section class="panel rack" aria-labelledby="rack-title">
           <h2 class="panel-title" id="rack-title"><span>03</span> MUTATION RACK</h2>
+          <div class="rack-tools">
+            <button type="button" class="btn" id="rack-add" aria-expanded="false" aria-controls="rack-library">+ ADD MODULE</button>
+            <button type="button" class="btn ghost" id="rack-random" title="Random modules and settings">RANDOMIZE</button>
+            <span class="rack-count" id="rack-count"></span>
+          </div>
+          <div class="rack-library" id="rack-library" hidden>
+            <div class="lib-head">
+              <input id="lib-search" type="search" placeholder="SEARCH MODULES" autocomplete="off" aria-label="Search modules" />
+              <button type="button" class="btn ghost" id="lib-close">CLOSE</button>
+            </div>
+            <div class="lib-list" id="lib-list"></div>
+          </div>
           <div class="modules" id="modules"></div>
         </section>
 
