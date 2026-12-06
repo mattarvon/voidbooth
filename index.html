@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#040605" />
+    <meta name="description" content="Voice booth recorder with horror and sci-fi effects. Exports MP3 320, FLAC and WAV." />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <title>VOIDBOOTH</title>
+    <script type="module" crossorigin src="./assets/index-CMNd87xL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DDHO8QvY.css">
+  <link rel="manifest" href="./manifest.webmanifest"></head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <h1 class="logo" data-text="VOIDBOOTH">VOIDBOOTH</h1>
+        <div class="status" aria-live="polite">
+          <span class="dot" id="status-dot"></span>
+          <span id="status-text">STANDBY</span>
+          <span class="sep">//</span>
+          <span id="status-fmt">NO SIGNAL</span>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel booth" aria-labelledby="booth-title">
+          <h2 class="panel-title" id="booth-title"><span>01</span> CONTAINMENT BOOTH</h2>
+
+          <div class="scope-wrap">
+            <canvas id="scope" aria-label="Live waveform and spectrum"></canvas>
+            <div class="scope-hud">
+              <span id="hud-left">CH-A</span>
+              <span id="hud-right">-- dB</span>
+            </div>
+            <button class="arm" id="arm">
+              <span class="arm-glyph">◉</span>
+              ARM MICROPHONE
+              <small>click to open the booth</small>
+            </button>
+          </div>
+
+          <div class="meter" aria-hidden="true">
+            <div class="meter-track"><div class="meter-fill" id="meter-fill"></div><div class="meter-peak" id="meter-peak"></div></div>
+            <span class="meter-clip" id="meter-clip">CLIP</span>
+          </div>
+
+          <div class="transport">
+            <button class="rec" id="rec" aria-label="Record (Space)">
+              <span class="rec-core"></span>
+              <span class="rec-label" id="rec-label">REC</span>
+            </button>
+            <div class="readout">
+              <div class="timer" id="timer">00:00.0</div>
+              <div class="sub" id="take-info">SPACE TO RECORD</div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <label class="field wide">
+              <span>INPUT</span>
+              <select id="device"><option value="">default microphone</option></select>
+            </label>
+            <div class="field">
+              <span>CHANNELS</span>
+              <div class="seg" id="channels">
+                <button data-v="1">MONO</button><button data-v="2">STEREO</button>
+              </div>
+            </div>
+            <div class="field">
+              <span>CAPTURE</span>
+              <div class="seg" id="capture">
+                <button data-v="dry" title="Record the clean voice; tweak FX afterwards">DRY</button>
+                <button data-v="print" title="Record with the current FX baked in">PRINT FX</button>
+              </div>
+            </div>
+            <label class="field wide slider-field">
+              <span>INPUT GAIN</span>
+              <input type="range" id="gain" min="-24" max="24" step="0.5" value="0" />
+              <output id="gain-out">0.0dB</output>
+            </label>
+            <div class="field wide">
+              <button class="toggle" id="monitor" aria-pressed="false">
+                <span class="led"></span> MONITOR <small>headphones only: speakers will feed back</small>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel presets" aria-labelledby="presets-title">
+          <h2 class="panel-title" id="presets-title"><span>02</span> SPECIMENS</h2>
+          <div class="chips" id="preset-chips"></div>
+          <form class="save-preset" id="save-preset">
+            <input id="preset-name" maxlength="24" placeholder="NAME THIS MUTATION" autocomplete="off" />
+            <button type="submit">SAVE</button>
+            <button type="button" id="fx-bypass" class="ghost">ALL OFF</button>
+          </form>
+          <label class="field slider-field master">
+            <span>OUTPUT</span>
+            <input type="range" id="master" min="-24" max="12" step="0.5" value="0" />
+            <output id="master-out">0.0dB</output>
+          </label>
+        </section>
+
+        <section class="panel rack" aria-labelledby="rack-title">
+          <h2 class="panel-title" id="rack-title"><span>03</span> MUTATION RACK</h2>
+          <div class="modules" id="modules"></div>
+        </section>
+
+        <section class="panel library" aria-labelledby="lib-title">
+          <h2 class="panel-title" id="lib-title"><span>04</span> ARCHIVE</h2>
+          <div class="export-bar">
+            <label class="field">
+              <span>FORMAT</span>
+              <select id="format"></select>
+            </label>
+            <div class="field">
+              <span>OUT</span>
+              <div class="seg" id="export-ch">
+                <button data-v="2">STEREO</button><button data-v="1">MONO</button>
+              </div>
+            </div>
+            <button class="toggle small" id="apply-fx" aria-pressed="true"><span class="led"></span> APPLY FX</button>
+            <button class="toggle small" id="normalize" aria-pressed="true"><span class="led"></span> NORMALIZE</button>
+          </div>
+          <ul class="takes" id="takes"></ul>
+          <div class="lib-foot">
+            <label class="import">
+              <input type="file" id="import" accept="audio/*" multiple hidden />
+              <span>+ IMPORT AUDIO</span>
+            </label>
+            <span id="storage"></span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot" id="toast" role="status" aria-live="polite"></footer>
+    </div>
+
+    <div class="fx-overlay scanlines" aria-hidden="true"></div>
+    <div class="fx-overlay vignette" aria-hidden="true"></div>
+    <div class="fx-overlay grain" aria-hidden="true"></div>
+  </body>
+</html>
